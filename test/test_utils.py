@@ -67,5 +67,27 @@ def test_combine_fill_table_parameters_raises_error(keyfield_names, parameters, 
         combine_fill_table_parameters(keyfield_names, parameters, fixed_parameter_combinations)
 
 
+def test_combine_fill_table_parameters_none_parameters_and_mixed_key_order():
+    fixed = [
+        {"keyfield_name_2": 2, "keyfield_name_1": 1},
+        {"keyfield_name_1": 3, "keyfield_name_2": 4},
+    ]
+    result = combine_fill_table_parameters(
+        ["keyfield_name_1", "keyfield_name_2"],
+        None,
+        fixed,
+    )
+    assert [list(row.keys()) for row in result] == [
+        ["keyfield_name_1", "keyfield_name_2"],
+        ["keyfield_name_1", "keyfield_name_2"],
+    ]
+    assert result == [
+        {"keyfield_name_1": 1, "keyfield_name_2": 2},
+        {"keyfield_name_1": 3, "keyfield_name_2": 4},
+    ]
+    # Caller's input dicts must not be mutated or aliased.
+    assert result[0] is not fixed[0]
+
+
 def test_read_yaml_config():
     file_name = os.path.join("test", "test_config_files", "yml_config.yml")
