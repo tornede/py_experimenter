@@ -22,7 +22,7 @@ After finishing all experiments, results can be jointly exported as a ``Pandas D
    
 |
 
-The following steps are necessary to execute the ``PyExperimenter``.
+The following steps are necessary to execute ``PyExperimenter``.
 
 1. Create the :ref:`experiment configuration file <experiment_configuration_file>`, defining the database provider and the table structure. In case the database provider is ``MySQL``, additionally a :ref:`database credential file <database_credential_file>` has to be created.
 2. Define the :ref:`experiment function <experiment_function>`, computing the experiment result based on the input parameters.
