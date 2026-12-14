@@ -15,7 +15,7 @@ At the end, please make sure that you also :ref:`extended the unit tests <contri
 Setup Development Workflow
 ---------------------------
 
-The development workflow for the ``PyExperimenter`` is based on the fork-and-branch git workflow as described in this `blog post <fork_and_branch_workflow_>`_. The general steps are as follows:
+The development workflow for ``PyExperimenter`` is based on the fork-and-branch git workflow as described in this `blog post <fork_and_branch_workflow_>`_. The general steps are as follows:
 
 1. Fork the GitHub repository: Log into GitHub, go to the `PyExperimenter GitHub repository <github_py_experimenter_>`_ and click on ``Fork`` button in the top right corner.
    
@@ -81,7 +81,7 @@ The development workflow for the ``PyExperimenter`` is based on the fork-and-bra
 Extend Unit Tests 
 ------------------
 
-To provide a good usability of the ``PyExperimenter`` it is mandatory to extend and update the unit tests for all changes. The tests are located in the ``test`` folder of the project, using the same folder structure than the actual code. Additionally, it is important to execute all unit tests to ensure no other functionality has been affected. Therefore, navigate into the git project folder and execute all unit tests.
+To provide a good usability of ``PyExperimenter`` it is mandatory to extend and update the unit tests for all changes. The tests are located in the ``test`` folder of the project, using the same folder structure than the actual code. Additionally, it is important to execute all unit tests to ensure no other functionality has been affected. Therefore, navigate into the git project folder and execute all unit tests.
 
 .. code-block:: 
 
@@ -101,7 +101,7 @@ If you have a mysql database available, `create a database credential file <crea
 Update Documentation
 ---------------------
 
-The documentation of the ``PyExperimenter`` is key to all users to understand the functionality and the usability. Therefore, the documentation should be updated according to the changes. It is located in the ``docs`` folder of the project. Please check that the documentation can be built by first generating it locally. Therefore, navigate into the git project folder and execute sphinx. The builded website can be found in the project folder ``output/documentation/``.
+The documentation of ``PyExperimenter`` is key to all users to understand the functionality and the usability. Therefore, the documentation should be updated according to the changes. It is located in the ``docs`` folder of the project. Please check that the documentation can be built by first generating it locally. Therefore, navigate into the git project folder and execute sphinx. The builded website can be found in the project folder ``output/documentation/``.
 
 .. code-block::
 
@@ -128,5 +128,5 @@ Afterwards, go to the `PyExperimenter GitHub Pull Requests <github_py_experiment
 .. _github_py_experimenter: https://github.com/tornede/py_experimenter/
 .. _github_py_experimenter_issues: https://github.com/tornede/py_experimenter/issues
 .. _github_py_experimenter_pulls: https://github.com/tornede/py_experimenter/pulls
-.. _create_database_credential_file: https://tornede.github.io/py_experimenter/usage.html#database-credential-file
+.. _create_database_credential_file: https://tornede.github.io/py_experimenter/usage/database_credential_file.html
 .. _pandoc_installation: https://stackoverflow.com/questions/62398231/building-docs-fails-due-to-missing-pandoc
