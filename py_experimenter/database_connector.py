@@ -311,7 +311,7 @@ class DatabaseConnector(abc.ABC):
 
     def _write_to_database(self, combinations: List[Dict[str, str]]) -> None:
         columns = list(combinations[0].keys())
-        values = [list(combination.values()) for combination in combinations]
+        values = [[combination[column] for column in columns] for combination in combinations]
         prepared_statement_palcehodler = ",".join([f"({', '.join([self._prepared_statement_placeholder] * len(columns))})"] * len(combinations))
 
         stmt = f"INSERT INTO {self.database_configuration.table_name} ({','.join(columns)}) VALUES {prepared_statement_palcehodler}"

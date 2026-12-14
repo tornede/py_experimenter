@@ -113,7 +113,7 @@ def extract_codecarbon_columns() -> Dict[str, str]:
 
 def combine_fill_table_parameters(
     keyfield_names: List[str],
-    parameters: Dict[str, Union[str, int, float, bool]],
+    parameters: Dict[str, Union[str, int, float, bool]] = None,
     fixed_parameter_combinations: List[Dict[str, Union[str, int, float, bool]]] = None,
 ):
     """
@@ -125,6 +125,7 @@ def combine_fill_table_parameters(
     :param fixed_parameter_combinations: These values are combiend with every parameter like in the cartesian product. However, the values inside of two different list items
     are not combined with each other.
     """
+    parameters = parameters or {}
 
     def create_combination_from_parameters():
         keyfield_data = list()
@@ -174,7 +175,7 @@ def combine_fill_table_parameters(
                 "The number of config_parameters + individual_parameters + parameters does not match the amount of keyfields!"
             )
 
-    return combinations
+    return [{key: combination[key] for key in keyfield_names} for combination in combinations]
 
 
 def get_timestamp_representation() -> str:
