@@ -8,7 +8,6 @@ import py_experimenter.utils as utils
 from py_experimenter.config import CodeCarbonCfg, DatabaseCfg
 from py_experimenter.database_connector import DatabaseConnector
 from py_experimenter.database_connector_lite import DatabaseConnectorLITE
-from py_experimenter.database_connector_mysql import DatabaseConnectorMYSQL
 from py_experimenter.exceptions import (
     InvalidConfigError,
     InvalidLogFieldError,
@@ -102,13 +101,16 @@ class ResultProcessor:
         if not self._valid_logtable_logs(logs):
             raise InvalidLogFieldError("Invalid logtable entries. See logs for more information")
 
-        time = utils.get_timestamp_representation()
+        timestamp = utils.get_timestamp_representation()
         for logtable_identifier, log_entries in logs.items():
             logtable_name = f"{self.database_config.table_name}__{logtable_identifier}"
-            log_entries["experiment_id"] = str(self.experiment_id)
-            log_entries["timestamp"] = f"{time}"
-            stmt = self.db_connector.prepare_write_query(logtable_name, log_entries.keys())
-            self.log_queries.append((stmt, log_entries.values()))
+            row_entries = {
+                **log_entries,
+                "experiment_id": str(self.experiment_id),
+                "timestamp": f"{timestamp}",
+            }
+            stmt = self.db_connector.prepare_write_query(logtable_name, row_entries.keys())
+            self.log_queries.append((stmt, list(row_entries.values())))
 
         self.write_logs(force_write)
 
